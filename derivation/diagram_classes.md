@@ -169,9 +169,28 @@ uniformly to V2 in TRIANGLE/BUBBLE and V3 in SUNSET (ordered τ-strings, not
 `BOX −0.0805, TRIANGLE +0.1611, BUBBLE +0.1375, SUNSET −0.2907,
 CONTACT +0.0727 → TOTAL = 0.0000`.
 
-### 6.6 Status → next
-Derivation complete and machine-verified. Next: the full momentum-routed MC per
-class at `k≠0` (same routing prescription across all classes, P6-ready), the P4
-gate at production statistics with multiple seeds, then the P4 checkpoint BEFORE
-the production scan. No `kappa_U` numbers are emitted until P4 passes at
-statistics.
+### 6.6 Status → P4 checkpoint (PASSED)
+Derivation complete and machine-verified. The full momentum-routed MC
+(`skyrme_full.py`, vectorised, one routing prescription across all classes,
+P6-ready) reproduces the per-point evaluator EXACTLY at `k=0` and `k≠0`, and
+reproduces the lineage `box()` integral.
+
+**P4 GATE — PASS (all masses).** `p4_gate.py`, seeds (11,23,47),
+NMC 4e5/2e5 (archived in `p4_gate_output.txt`):
+
+| m | A0_total (box-code units) | pointwise max\|Σ density\| | verdict |
+|---|---|---|---|
+| 0.30 | −4.26e−17 ± 6.5e−20 | 1.45e−12 | PASS |
+| 0.15 | −9.87e−17 ± 1.0e−18 | 1.41e−11 | PASS |
+| 0.08 | −1.39e−16 ± 1.5e−19 | 1.49e−10 | PASS |
+
+`A0_total` is machine-zero (not merely `<3σ`) because `Σ_class g(p)=0`
+pointwise; the diagram set and flavour weights are correct. Per-class `A0` is
+nonzero and reproducible (e.g. m=0.30: BOX −0.0797 [= pilot P3 box-only A0
+−0.07973], TRIANGLE +0.1593, BUBBLE +0.1384, SUNSET −0.2908, CONTACT +0.0727).
+
+**Checkpoint reached — BEFORE the production `kappa_U` scan.** Per standing
+discipline, no `kappa_U` numbers are emitted until the checkpoint is reviewed.
+Next (post-checkpoint): the `k≠0` `kappa_raw` k⁴-fit with the full class set,
+the plateau/overdetermination/mass-scan protocol (spec §3–6), the P6 routing
+cross-validation and P7 analytic-slope gate, then the kill-criterion arithmetic.
