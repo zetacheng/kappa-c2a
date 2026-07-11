@@ -77,9 +77,101 @@ it is `k`-independent (contributes to A0 only, never O(k⁴)). Flavour/leg facto
 With the Tr-ln coefficient `(−1)^1/1` and `m·Tr[S]`:
 `A0_contact = −(4m²/3)∫ d̃⁴p /(p²+m²)`  (`d̃⁴p ≡ VOL/(2π)⁴` MC measure).
 
-## 6. Next (to complete this note before coding the class MC)
-- TRIANGLE/BUBBLE/SUNSET: flavour weights (δ-pair placements for (1,2,1,2)) and
-  symmetry factors from the multinomial expansion of `Tr[(SΔM)^n]` × the `1/n`
-  necklace factor × the vertex `{i,−1/2,−i/6,1/24}` coefficients.
-- Semi-analytic zero-momentum `A0_total` cancellation as a P4 pre-check (uses the
-  verified §4 reductions), then the full momentum-routed MC and the P4 gate.
+## 6. Flavour weights + symmetry factors — ALL classes, MACHINE-VERIFIED
+
+All results below are produced and checked by `derive_classes.py` (fixed seeds,
+output archived in `derive_classes_output.txt`). The external legs are the four
+DISTINCT non-singlet pions `a=(1,2,1,2)` on legs `(0,1,2,3)`.
+
+### 6.1 The unified rule (removes the δ-pair ambiguity)
+
+Because the four external pions are DISTINCT fields, every vertex's legs are
+external and distinguishable: a size-`s` vertex contributes the ORDERED SU(2)
+string `τ^{a}τ^{b}…` (`s` factors), **not** a `π²`-type δ-pair. Concretely, the
+`4`-π part of `[(−1)^n/n] Tr[(SΔM)^n]` is, for external legs `{(k_i,a_i)}`,
+
+```
+A_phys = Σ_{ordered comps of the class} (−1)^n/n · Π_v (m·d_{s_v}) ·
+             Σ_{leg→slot assignments σ∈S4} Re{ Tr_D[S Γ S Γ …] · Tr_f[τ-string] }
+```
+
+with vertex data `(size → Dirac Γ, constant d)`:
+`1→(γ5, i)`, `2→(𝟙, −1/2)`, `3→(γ5, −i/6)`, `4→(𝟙, +1/24)`.
+The loop-order τ-string and the momentum routing are BOTH read in
+(vertex order, slot order); the `1/n` exactly compensates the `n` cyclic copies
+of each composition. Taking the real part supplies the reflected necklace.
+
+**Anchor 1 (lineage box weights).** For the box, the three reflection-rep
+necklaces give `Tr_f = (−2,+2,+2)` — reproduced exactly (see §5).
+
+**Anchor 2 (normalization).** The unified full-symmetric BOX reproduces the
+validated lineage `box()` **as an integral**: at `k=0` they agree pointwise
+(reflection exact); at `k≠0` they differ pointwise by a piece antisymmetric
+under the symmetric-ball measure, so the integrals agree —
+`(unified − lineage) = −7e−5 ± 1.4e−4` (consistent with 0). Box-code units are
+`A_code = A_phys/(−2m⁴)`; this common factor is irrelevant to the `A0=0` test.
+
+### 6.2 Flavour sums and symmetry factors (derived)
+
+`S_flavour ≡ Σ_{ordered comps}Σ_{σ∈S4} Tr_f[τ-string]`. Since at `k=0` the Dirac
+trace is identical across comps/assignments, it factors out and `S_flavour`
+carries all of the flavour+multiplicity information:
+
+| class | comps (ordered) | #comps | `S_flavour` | vertex-const Π·(−1)^n/n |
+|---|---|---|---|---|
+| BOX | (1,1,1,1) | 1 | **16** | `(1/4)(i)⁴ = +1/4` |
+| TRIANGLE | (2,1,1),(1,2,1),(1,1,2) | 3 | **48** | `(−1/3)(−½)(i)(i) = −1/6` |
+| BUBBLE | (2,2) | 1 | **16** | `(+1/2)(−½)² = +1/8` |
+| SUNSET | (3,1),(1,3) | 2 | **32** | `(+1/2)(i)(−i/6) = +1/12` |
+| CONTACT | (4) | 1 | **16** | `(−1)(1/24) = −1/24` |
+
+(`S_flavour = #comps · W₂₄` with `W₂₄ = Σ_{σ∈S4} Tr_f = 16` for `a=(1,2,1,2)`.)
+
+### 6.3 Closed-form zero-momentum A0 densities (physical units)
+
+Combining the vertex constants, the `m^n`, `S_flavour`, and the §4 Dirac
+reductions gives the per-class `A0` integrand `g(p)` (`x≡p²`, `D≡p²+m²`),
+each independently checked against the 4×4 matrix trace (max err `≤5e−15`):
+
+| class | `g(p)` |
+|---|---|
+| BOX | `+16 m⁴ / D²` |
+| TRIANGLE | `−32 m⁴ / D²` |
+| BUBBLE | `+8 m²(m²−p²) / D²` |
+| SUNSET | `+(32/3) m² / D` |
+| CONTACT | `−(8/3) m² / D` |
+
+**Pointwise cancellation (Rider #4a, P4 pre-check):**
+`Σ g(p) = [−8m⁴ − 8m²x]/D² + 8m²/D = −8m²D/D² + 8m²/D = 0` — **exactly**,
+for all `p`, regulator-independently. Numerically `max|Σ g| = 6.7e−15`.
+
+### 6.4 Correction to the §5 CONTACT prefactor
+
+The §5 draft used the `(π²)²` δ-pair structure and obtained flavour factor
+`1/3`, i.e. `A0_contact = −(4m²/3)∫d̃⁴p/D`. That undercounts by **2×**: the four
+external legs are distinct, so the correct object is the full ordered trace
+`W₂₄ = 16` (not the 3-pairing δ-sum `= 8`). The corrected value is
+
+```
+A0_contact = −(8m²/3) ∫ d̃⁴p /(p²+m²)          (2× the §5 draft)
+```
+
+This is not cosmetic: with the §5 value the five classes do **not** cancel
+(residual `−0.036` in box-code units at `m=0.3`); with the corrected value
+`A0[TOTAL]=0` exactly. The P4 pre-check thus did its job — it caught a real
+combinatorial error in the diagram set. The same distinct-leg rule was applied
+uniformly to V2 in TRIANGLE/BUBBLE and V3 in SUNSET (ordered τ-strings, not
+δ-pairs), which is why those cancel too.
+
+### 6.5 Per-class A0 in box-code units (m=0.30, cross-check)
+
+`A_code = A_phys/(−2m⁴)`; analytic values reproduced by MC:
+`BOX −0.0805, TRIANGLE +0.1611, BUBBLE +0.1375, SUNSET −0.2907,
+CONTACT +0.0727 → TOTAL = 0.0000`.
+
+### 6.6 Status → next
+Derivation complete and machine-verified. Next: the full momentum-routed MC per
+class at `k≠0` (same routing prescription across all classes, P6-ready), the P4
+gate at production statistics with multiple seeds, then the P4 checkpoint BEFORE
+the production scan. No `kappa_U` numbers are emitted until P4 passes at
+statistics.
