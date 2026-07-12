@@ -15,6 +15,17 @@ LAMBDA = 1.0
 def load(scandir):
     """rows[(m,seed,elabel)] = dict(kappa_raw,A0max,resid,cond,A6A4)."""
     rows = {}
+    # Path 1: committed CSV (results/scan_data.csv) -- header row, no DATA prefix.
+    if os.path.isfile(scandir) and scandir.endswith(".csv"):
+        for line in open(scandir):
+            if line.startswith("m,seed") or not line.strip():
+                continue
+            m, seed, el, e, kr, a0, res, cond, a6 = line.strip().split(",")
+            rows[(float(m), int(seed), el)] = dict(
+                e=float(e), kappa_raw=float(kr), A0max=float(a0),
+                resid=float(res), cond=float(cond), A6A4=float(a6))
+        return rows
+    # Path 2: raw per-(m,seed) scan .out files (DATA, prefix).
     for f in glob.glob(os.path.join(scandir, "*.out")):
         for line in open(f):
             if not line.startswith("DATA,"):
