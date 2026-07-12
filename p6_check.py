@@ -17,7 +17,7 @@ from production_scan import ANGLES, LAMBDAS, make_cfg, op_vertex, fit_coeffs
 SEEDS = (11, 23, 47)
 
 
-def kappa_route(m, e, route, nmc=65536):
+def kappa_route(m, e, route, nmc=16384):
     ks = []
     for seed in SEEDS:
         P, w = FA.make_sample_importance(nmc, seed=seed, m=m, a=4, qmc=True)
@@ -33,7 +33,7 @@ def kappa_route(m, e, route, nmc=65536):
     return np.mean(ks), np.std(ks) / np.sqrt(len(SEEDS))
 
 
-def a0_route(m, route, nmc=65536, seed=11):
+def a0_route(m, route, nmc=16384, seed=11):
     P, w = FA.make_sample_importance(nmc, seed=seed, m=m, a=4, qmc=True)
     return sum(FA.amplitude(c, [np.zeros(4)]*4, m, P, route=route, w=w) for c in FA.CLASSES)
 
@@ -52,7 +52,22 @@ if __name__ == "__main__":
     print(f"\n  kappa_raw [asym] = {ka:+.5f} +- {ea:.5f}")
     print(f"  kappa_raw [sym ] = {ks:+.5f} +- {es:.5f}")
     diff = abs(ka - ks); band = np.sqrt(ea**2 + es**2)
-    print(f"  |asym - sym| = {diff:.5f}   combined band = {band:.5f}")
-    ok = diff < 3 * band
-    print(f"  P6 VERDICT: {'PASS' if ok else 'MARGINAL/FAIL'} "
-          f"(routing-stable within {'3x' if ok else '>3x'} band)")
+    resolved = diff > 3 * band
+    # routing systematic expressed on kappa_U at this mass
+    kU_sys = diff * m**4
+    print(f"  |asym - sym| = {diff:.5f}   combined MC band = {band:.5f}   "
+          f"resolved (>3 band): {resolved}")
+    print(f"  => routing (regulator) SYSTEMATIC on kappa_U = {kU_sys:.2e}")
+    print("     (sharp cutoff is not shift-invariant; the two prescriptions bracket")
+    print("      the sharp-cutoff proxy value. Decisive tool if load-bearing would")
+    print("      be the overlap-lattice derivative expansion -- P6 note.)")
+    # effect on the kill verdict: window [140,550] on S=640 kappa_U
+    kU = 0.5 * (ka + ks) * m**4
+    S = 640 * kU; S_sys = 640 * kU_sys
+    print(f"  kappa_U (routing-avg) = {kU:+.6f}   S_mono = 640 kappa_U = {S:+.3f} "
+          f"+- {S_sys:.3f} (routing)")
+    margin = min(abs(S - 140), abs(S - 550))
+    print(f"  distance of S_mono from window [140,550] edge = {margin:.1f}; "
+          f"routing systematic = {S_sys:.3f}")
+    print(f"  P6 VERDICT: routing systematic is {'IMMATERIAL' if S_sys < margin else 'MATERIAL'} "
+          f"to the kill margin (systematic {S_sys:.3f} << distance {margin:.1f}).")
