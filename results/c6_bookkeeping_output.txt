@@ -1,0 +1,19 @@
+========================================================================
+C6 GATE — Part A: static-energy sign bookkeeping (mostly-minus)
+========================================================================
+
+   A0* (EOM)         = J0*g/M_V**2
+   L_eff             = -J0**2*g**2/(2*M_V**2)
+   Delta E route(a)  = g**2*n**2/(2*M_V**2)
+   Delta E route(b)  = g**2*n**2/(2*M_V**2)   (routes agree: True)
+   Delta E           = g**2*n**2/(2*M_V**2)
+   target +g^2 n^2/(2 M_V^2): REPULSION CONFIRMED = True
+
+   A0* (EOM)         = G_V*J0   (= G_V J0)
+   Delta L_eff       = G_V*J0**2/2   (= (G_V/2) J.J static)
+   Delta L_eff (top) = B0**2*G_V*c_GW**2/2
+   Delta E route(a)  = -B0**2*G_V*c_GW**2/2
+   Delta E route(b)  = -B0**2*G_V*c_GW**2/2   (routes agree: True)
+
+   C6 = -G_V*c_GW**2/2
+   => C6 = -(G_V/2) c_GW^2   [sign map: sign(C6) = -sign(G_V)]
