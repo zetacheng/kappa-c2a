@@ -56,3 +56,30 @@ Side by side (both in the report):
   = -0.1435 < 0` (GHOST, from the measured negative `kappa_U`).
 These are DIFFERENT objects: the isoscalar vacuum polarization is healthy; the
 CP1 Berry Maxwell term is a ghost.
+
+## Gate O2 — repulsive static kernel anywhere in the four-fermion vector sector?
+
+**Object.** With Paper 3's convention `+(G_V/2)J^2`, `G_V>0` subcritical, the
+RPA-resummed static density-density interaction
+`V_eff(q) = G_V / (1 - G_V Pi_V(q))`, scanned `q = 0 ... ~m`.
+
+`Pi_V(q)` is the gauge-invariant static (`q^0=0`) density-density polarization =
+`Pi^{00}(q0=0, q-vec)`. By the transverse Ward identity `Pi^{00}(q0=0)=q-vec^2
+Pi(q^2) >= 0` (physical), so the sharp-cutoff artifact `c0=Pi^{00}(0)` is removed:
+`Pi_V(Q) = Pi^{00}(Q) - c0 = c2 Q^2 + ... > 0`.
+
+**Subcriticality => sign locked (symbolic).** The pole condition is
+`1/G_V = Pi_V(q)`. Subcritical means `G_V < G_crit = 1/max_q Pi_V(q)`, hence
+`1 - G_V Pi_V(q) > 0` for all `q`. With `G_V > 0` and a positive denominator,
+
+    V_eff(q) = G_V / (1 - G_V Pi_V(q)) > 0   for all q,
+
+and moreover `V_eff >= G_V` (resummation ENHANCES, never flips). By the c6
+bookkeeping the resummed static energy is `~ -(V_eff/2)(J^0)^2 < 0` -- attractive
+at every `q`. RPA cannot manufacture repulsion from an attractive contact.
+
+Quantitatively, over the physical range `q <= m`, `Pi_V(q) ~ c2 q^2` is tiny
+(`~10^-3`), so `G_crit` is large (`~ few x 10^2`) and even a near-critical `G_V`
+leaves `V_eff` positive. **READING O2: V_eff(q) > 0 (ATTRACTIVE) for all q in the
+subcritical regime => the four-fermion route is CONCLUSIVELY DEAD; stabilization
+requires a DISTINCT vector field.**

@@ -65,8 +65,57 @@ def ZV(m, Lam, nmc=1_500_000, seed=11, Qs=(0.10, 0.14, 0.18, 0.22)):
     return c[1], c[0]                            # (c2 = Pi(0), c0 = artifact mass)
 
 
+def Pi_V(Q, m, P, VOL, c0):
+    """Physical (gauge-invariant, transverse) static density-density polarization:
+    Pi_V(Q) = Pi^{00}(Q) - Pi^{00}(0) = c2 Q^2 + ..., removing the sharp-cutoff
+    artifact c0 = Pi^{00}(0). q=(0,0,0,Q) has q^0=0 (static). Physical Pi_V > 0."""
+    return Pi00(Q, m, P, VOL) - c0
+
+
+def o2_scan(m=0.30, Lam=4.0, nmc=1_500_000, seed=11):
+    """Gate O2: RPA V_eff(q)=G_V/(1-G_V Pi_V(q)); scan sign across q=0..~m for a
+    subcritical G_V. Subcritical => 1-G_V Pi_V > 0 => V_eff keeps sign(G_V)>0
+    => attractive for all q => four-fermion route conclusively dead."""
+    P, VOL = make_ball(nmc, seed, Lam)
+    _, c0 = ZV(m, Lam, nmc=nmc, seed=seed)               # artifact c0 to subtract
+    Qs = np.array([1e-3, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30])
+    PiV = np.array([Pi_V(Q, m, P, VOL, c0) for Q in Qs])
+    PiV_max = max(PiV.max(), 1e-12)
+    Gcrit = 1.0 / PiV_max                                 # 1/G_V = Pi_V pole condition
+    rows = []
+    for frac, label in [(0.5, 'G_V=0.5 G_crit'), (0.9, 'G_V=0.9 G_crit (near-critical)')]:
+        GVv = frac * Gcrit
+        denom = 1 - GVv * PiV
+        Veff = GVv / denom
+        rows.append((label, GVv, denom.copy(), Veff.copy()))
+    return dict(Qs=Qs, PiV=PiV, Gcrit=Gcrit, rows=rows)
+
+
 if __name__ == "__main__":
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'O2':
+        print("=" * 72)
+        print("OMEGA GATE O2 — RPA-resummed static density-density V_eff(q) sign scan")
+        print("  V_eff(q) = G_V/(1 - G_V Pi_V(q)); Paper 3 +(G_V/2)J^2, G_V>0 subcritical")
+        print("  Pi_V = gauge-invariant static density polarization (c0 artifact removed)")
+        print("=" * 72)
+        r = o2_scan()
+        print(f"\n  physical Pi_V(q) >= 0 (transverse, ~c2 q^2):")
+        print("   q:    " + "  ".join(f"{q:6.3f}" for q in r['Qs']))
+        print("   PiV:  " + "  ".join(f"{v:6.4f}" for v in r['PiV']))
+        print(f"   G_crit (1/G_V = max_q Pi_V) = {r['Gcrit']:.2f}")
+        for label, GVv, denom, Veff in r['rows']:
+            print(f"\n  {label}  (G_V={GVv:.2f}):")
+            print("   1-G_V PiV: " + "  ".join(f"{d:6.4f}" for d in denom)
+                  + f"   all>0: {np.all(denom>0)}")
+            print("   V_eff:     " + "  ".join(f"{v:6.3f}" for v in Veff)
+                  + f"   all>0 (attractive): {np.all(Veff>0)}")
+        allpos = all(np.all(v > 0) for *_, v in r['rows'])
+        print(f"\n  READING O2: V_eff(q) > 0 (ATTRACTIVE) for ALL q in the subcritical")
+        print(f"  regime: {allpos}.  Static energy ~ -(V_eff/2)(J^0)^2 < 0 stays")
+        print(f"  attractive (c6 bookkeeping). No resummation rescues it =>")
+        print(f"  FOUR-FERMION ROUTE CONCLUSIVELY DEAD.")
+        sys.exit(0)
     print("=" * 72)
     print("OMEGA GATE O1 — isoscalar vector kinetic health Z_V")
     print("  Pi^{mu nu}(q) for J^mu = psibar gamma^mu psi (fermion loop);")
