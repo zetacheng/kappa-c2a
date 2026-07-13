@@ -1,0 +1,51 @@
+======================================================================
+C6 GATE — VERDICT (static baryon-current matching)
+======================================================================
+Signature: mostly-minus eta=diag(+1,-1,-1,-1), stated once, used throughout.
+
+RESULT
+    Delta E_static = C6 * Int d^3x (B^0)^2
+    C6 = -(G_V/2) * c_GW^2       [Paper 3 convention L_V=(G_V/2)(psibar gamma psi)^2]
+       = -G_V/2                   (c_GW = 1)
+    SIGN MAP:  sign(C6) = -sign(G_V).
+
+ANCHOR #1 — Goldstone-Wilczek matching (fermion loop <J^mu pi pi pi>):
+    c_GW = Gamma^0_loop / B^0_ref,  B^0_ref = -i a^3/(2 pi^2)
+    cutoff scan (m=0.30): 0.980, 0.997, 0.9988, 0.9989 at Rmax=1,2,4,8 (converged)
+    a->0 extrapolation (Rmax=4): c_GW = 0.9999 +- 0.0005, imaginary part 0
+    => c_GW = 1 (unit baryon charge), real, finite/cutoff-independent. PASS.
+
+ANCHOR #2 — Walecka omega regression (mandatory sign calibration):
+    L = -g A.J - (1/4)F^2 + (M_V^2/2)A.A, static like charges
+    Delta E = +g^2 n^2/(2 M_V^2) = REPULSION   (both bookkeeping routes agree)
+    => static-energy sign pipeline TRUSTED.
+
+----------------------------------------------------------------------
+THREE-BRANCH VERDICT (verbatim), evaluated for Paper 3's positive subcritical G_V:
+----------------------------------------------------------------------
+  C6(G_V_paper3) > 0  => attraction-repulsion balance viable
+                         (negative-kappa_U core stabilized by vector
+                         repulsion); E(R) programme gate re-opens.
+  C6(G_V_paper3) < 0  => vector channel also promotes collapse; this
+                         stabilization route dies.
+  C6 = 0 (identically)=> vector sector and topology are disconnected.
+
+  ==> SELECTED BRANCH:  C6(G_V_paper3) < 0
+      (G_V > 0 subcritical, c_GW = 1  =>  C6 = -G_V/2 < 0)
+      "vector channel also promotes collapse; this stabilization route dies."
+
+SIGN DISPUTE — settled by computation:
+    REVIEWER B's sign held.
+    Reviewer A expected repulsion from G_V>0 (Walecka/omega logic). But omega
+    EXCHANGE induces a four-fermi with a NEGATIVE coefficient
+    (L_eff = -(g^2/2 M_V^2)(J^0)^2, repulsion), whereas Paper 3 POSTULATES
+    L_V = +(G_V/2)(J^0)^2 with G_V>0 -- the OPPOSITE (attractive) sign, as
+    Paper 3's own note confirms ("attraction in the particle-hole channel").
+    So Paper 3's positive subcritical G_V is ATTRACTIVE in the baryon-density
+    channel: C6 < 0, the vector channel promotes collapse of a shrinking
+    topological core. The negative-kappa_U core is NOT stabilized by this route.
+
+O(q^2) note: subcritical => M_V_eff^2 = 1/G_V - Pi_V(0) > 0 (no pole); the
+contact term dominates, correction O(q^2/M_V_eff^2) << 1 for a static
+long-wavelength core; does not affect the sign.
+======================================================================
