@@ -1,0 +1,20 @@
+OMEGA GATE O1 — isoscalar vector kinetic health Z_V
+  Pi^{mu nu}(q) for J^mu = psibar gamma^mu psi (fermion loop);
+  transverse O(q^2) coefficient c2 = Pi(0). Healthy iff same sign as the
+  standard QED fermion loop (induced Maxwell term, non-ghost).
+========================================================================
+  Sign convention (derived, self-contained): from the Tr-ln expansion the
+  induced quadratic action is  W2 = (1/2) w_mu Pi^{mu nu} w_nu, with
+  Pi^{mu nu} = -Int Tr[gamma^mu S gamma^nu S].  The healthy (non-ghost)
+  transverse mode needs W2 > 0, i.e. Z_V = Pi(0) = c2 > 0.
+
+   Lambda     Z_V = c2 = Pi(0)   c0 (cutoff artifact) |analytic| (1/12pi^2)ln(L^2/m^2)
+      2.0            +0.029584              -0.049535                         0.032036
+      4.0            +0.040394              -0.201539                         0.043741
+
+  Z_V > 0 at both cutoffs: True; grows ~log with cutoff: True
+  READING O1: Z_V > 0  => HEALTHY induced kinetics (non-ghost)
+
+  SIDE-BY-SIDE (report both): 
+    isoscalar vector Z_V          = +0.04039 (Lam=4)  > 0  HEALTHY
+    CP1 Berry Maxwell = 32 N kappa_U = -0.14354        < 0  GHOST (measured)
