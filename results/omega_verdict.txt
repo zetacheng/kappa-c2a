@@ -1,0 +1,73 @@
+======================================================================
+OMEGA GATES — can the framework supply its own stabilizing vector?
+======================================================================
+Branch omega-gate off c6-gate. Signature mostly-minus. The c6 Walecka
+sign-regression is imported and asserted before any static-energy sign is
+emitted (scripts/omega_gates.py). Startup regression: PASS.
+
+Context: C6 verdict -- Paper 3's four-fermion vector channel (positive
+subcritical G_V) PROMOTES collapse. A healthy massive omega g w_mu B^mu would
+stabilize (C6_w = +g^2/2 m_w^2 > 0; E(R)=AR-|B|/R+C/R^3 has a stable minimum for
+any C>0). Does the framework GENERATE such a vector? Three gates.
+
+----------------------------------------------------------------------
+GATE O1 — kinetic health of the isoscalar vector channel
+----------------------------------------------------------------------
+Pi^{mu nu}(q) for J^mu=psibar gamma^mu psi; transverse O(q^2) coefficient
+Z_V = Pi(0) = c2. Derived healthy criterion (Tr-ln => W2=(1/2)w Pi w): Z_V>0.
+  Lambda=2: Z_V = +0.02958   Lambda=4: Z_V = +0.04039   (grows ~log, cutoff-stable)
+  READING O1:  Z_V > 0  =>  HEALTHY induced kinetics (non-ghost).
+  Side by side (report both):
+    isoscalar vector Z_V            = +0.0404  > 0  HEALTHY
+    CP1 Berry Maxwell = 32 N kappa_U = -0.1435  < 0  GHOST  (measured)
+
+----------------------------------------------------------------------
+GATE O2 — repulsive static kernel anywhere in the four-fermion vector sector?
+----------------------------------------------------------------------
+RPA V_eff(q) = G_V/(1 - G_V Pi_V(q)), G_V>0 subcritical. Pi_V = gauge-invariant
+static density polarization (>=0). Subcritical => 1-G_V Pi_V > 0 => V_eff keeps
+sign(G_V)>0, and V_eff >= G_V (resummation ENHANCES, never flips).
+  q-scan (q=0..0.30): V_eff > 0 (attractive) at 0.5 G_crit and 0.9 G_crit; all
+  denominators positive; G_crit ~ 281.
+  READING O2:  V_eff(q) > 0 (ATTRACTIVE) for all q in the subcritical regime.
+  => The four-fermion route is CONCLUSIVELY DEAD -- no resummation rescues it;
+     stabilization requires a DISTINCT vector field.
+
+----------------------------------------------------------------------
+GATE O3 — the in-framework omega: hidden U(1)_V of the orientation layer
+----------------------------------------------------------------------
+Trace structure derived (committed): the U(1)_V is an HLS gauge field seen through
+D_mu = d_mu - i w_mu Q_V; its self-energy is the O(q^2) VACUUM POLARIZATION
+(the O1 object), NOT the O(k^4) Skyrme structure of the CP1 Berry connection.
+  (a) Z_w = N_c Tr_f[Q_V^2] Z_V (multiplicity 6):
+        Lambda=2: Z_w = +0.1775    Lambda=4: Z_w = +0.2424   > 0  HEALTHY
+        (distinct from CP1 32 N kappa_U = -0.1435; different order, opposite sign)
+  (b) g_w ~ c_GW (WZ/GW coupling to B^mu), two cutoffs:
+        Rmax=2: c_GW=0.9975   Rmax=4: c_GW=0.9988   =>  g_w propto 1 != 0, finite,
+        cutoff-independent (anomaly-type).
+
+  READING O3:  Z_w > 0  AND  g_w != 0  =>  IN-FRAMEWORK OMEGA EXISTS.
+
+  E(R) = A R - |B|/R + C/R^3,  with  C = C6_w * (Int(B0)^2 scaling),
+    C6_w = +g_w^2/(2 m_w^2) > 0  (c6 bookkeeping, Walecka-signed),
+    |B| ~ |kappa_U| with kappa_U = -17/(1152 pi^2) = -0.0014952 (pinned),
+    A ~ f^2 > 0.
+  Sign structure A>0, |B|>0, C>0 is FIXED by this computation; since E->+inf as
+  R->0 (C/R^3) and R->inf (AR), a UNIQUE stable minimum exists at
+    R_star^2 = (-|B| + sqrt(|B|^2 + 12 A C))/(2A) > 0.
+
+  VERDICT O3:  STABILIZATION VIABLE (in-framework). A healthy composite isoscalar
+  vector (Z_w>0), coupled to baryon number (g_w!=0), supplies C6_w>0 and a stable
+  E(R) minimum for any C>0. The QUANTITATIVE placement R_star vs the EFT validity
+  window (R_star >> lattice a) additionally requires the lattice f (-> A) and the
+  vector screening mass m_w (-> C) as external inputs, not fixed by this one-loop
+  computation. With those two inputs the R_star window check completes.
+
+======================================================================
+SUMMARY
+  O1: isoscalar vector kinetics HEALTHY (Z_V>0), unlike the CP1 Berry ghost.
+  O2: four-fermion vector sector has NO repulsive kernel (RPA) -- route DEAD.
+  O3: the framework DOES supply a healthy, topology-coupled hidden-U(1)_V vector
+      (Z_w>0, g_w!=0) => STABILIZATION VIABLE in-framework; stable E(R) minimum
+      exists for C6_w>0. R_star validity-window check pending lattice f and m_w.
+======================================================================

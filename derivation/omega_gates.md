@@ -83,3 +83,57 @@ Quantitatively, over the physical range `q <= m`, `Pi_V(q) ~ c2 q^2` is tiny
 leaves `V_eff` positive. **READING O2: V_eff(q) > 0 (ATTRACTIVE) for all q in the
 subcritical regime => the four-fermion route is CONCLUSIVELY DEAD; stabilization
 requires a DISTINCT vector field.**
+
+## Gate O3 — the in-framework omega: hidden U(1)_V of the orientation layer
+
+The orientation layer's `U(2) = SU(2) x U(1)_V`. HLS-style, the `U(1)_V` supports a
+composite isoscalar vector `w_mu`, DISTINCT from the CP1 Berry connection (the
+SU(2)/U(1) coset field) and from the four-fermion channel.
+
+### (a) Induced kinetic coefficient Z_w — trace structure (symbolic, committed)
+
+**Key distinction from the CP1 Berry Maxwell = 32 N kappa_U.** The CP1 Berry
+connection `a_mu = -i z^dag d_mu z` is COMPOSITE in the pion field; its induced
+kinetic term arises from the pion effective action's O(k^4) (Skyrme) part, hence
+`~ kappa_U < 0` (ghost). The `U(1)_V` field is instead an HLS gauge field the
+quark sees through a COVARIANT DERIVATIVE `D_mu psi = (d_mu - i w_mu Q_V) psi`,
+`Q_V` = isoscalar generator (flavour identity, baryon-number-like). Its vertex is
+`i gamma^mu Q_V` (a conserved isoscalar vector current), so its self-energy is the
+LEADING O(q^2) VACUUM POLARIZATION -- the O1 object, NOT the O(k^4) Skyrme term:
+
+    Pi_w^{mu nu}(q) = -N_c Tr_f[Q_V^2] Int Tr_D[gamma^mu S gamma^nu S]
+                    = N_c Tr_f[Q_V^2] * Pi^{mu nu}_{O1}(q).
+
+By the same W2=(1/2) w Pi w argument as O1,
+
+    Z_w = N_c Tr_f[Q_V^2] * Z_V  (Z_V from O1, > 0),   sign(Z_w) = sign(Z_V) > 0.
+
+`N_c Tr_f[Q_V^2] > 0` is a positive multiplicity; it cannot flip the sign. So
+`Z_w > 0` (HEALTHY), and it does NOT equal `32 N kappa_U` (different order in the
+derivative expansion; opposite sign). Numeric confirms `Z_w > 0` at two cutoffs.
+
+### (b) Coupling to the topological current g_w (WZ / Goldstone-Wilczek)
+
+The isoscalar vector current matches the baryon current with the C6 anchor result
+`c_GW = 1` (unit baryon charge, anomaly-type, finite, cutoff-independent -- verified
+at two cutoffs in `c_gw_loop.py`). Hence the WZ term `g_w w_mu B^mu` has
+`g_w  proportional to  c_GW = 1 != 0`, finite and cutoff-independent. So `g_w != 0`:
+the U(1)_V vector IS coupled to topology (no disconnect).
+
+### Reading and E(R) assembly
+
+`Z_w > 0` and `g_w != 0`  =>  **IN-FRAMEWORK OMEGA EXISTS** (a healthy composite
+isoscalar vector coupled to baryon number). Then (c6 bookkeeping, Walecka-signed)
+`C6_w = +g_w^2/(2 m_w^2) > 0` (repulsive core), and
+
+    E(R) = A R  -  |B|/R  +  C/R^3,
+      A ~ f^2 (>0),  |B| ~ |kappa_U| (>0, from the NEGATIVE Skyrme term that drives
+      collapse),  C = C6_w * (Int(B0)^2 scaling) > 0.
+
+For ANY `C > 0`, `E'(R) = A + |B|/R^2 - 3C/R^4 = 0` gives `A x^2 + |B| x - 3C = 0`
+(`x=R^2`) with the unique positive root
+`R_star^2 = (-|B| + sqrt(|B|^2 + 12 A C))/(2A) > 0`: a stable minimum EXISTS.
+The SIGN structure (A>0, |B|>0, C>0) is fixed by this computation. The quantitative
+`R_star` and its validity-window placement (`R_star >> a`) additionally require the
+lattice `f` (-> A) and the vector screening mass `m_w` (-> C), reported as
+parametric inputs.
