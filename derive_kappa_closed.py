@@ -33,9 +33,12 @@ def angular_S3(exps):
     return sp.simplify(num / sp.gamma(sum(a) + 2))
 
 
-def radial_ball(K, M, m, R=1):
+BALL_R = 1              # ball radius Lambda (module global; set for cutoff scans)
+def radial_ball(K, M, m, R=None):
     """Int_0^R r^K/(r^2+m^2)^M dr, K odd. Fast explicit closed form (u=r^2,
     binomial u^j=((u+m^2)-m^2)^j), giving rationals + a single log((R^2+m^2)/m^2)."""
+    if R is None:
+        R = BALL_R
     assert K % 2 == 1, "K must be odd (angular gives even exps)"
     j = (K - 1) // 2
     m2 = m**2
@@ -60,7 +63,7 @@ def radial_R4(K, M, m):
     return sp.Rational(1, 2) * m**(K + 1 - 2*M) * sp.beta(half, M - half)
 
 
-def ball_monomial(exps, M, m, region='R4', R=1):
+def ball_monomial(exps, M, m, region='R4', R=None):
     """Int_region prod p_i^{exps_i} / (p^2+m^2)^M d^4p."""
     ang = angular_S3(exps)
     if ang == 0:

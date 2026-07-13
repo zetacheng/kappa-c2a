@@ -53,6 +53,19 @@ Deviation 0.26-0.35% < the stacked band (0.6%). The closed form is the EXACT
 ball-Lambda=1 value; the production importance-QMC (N=16384) approaches it. The
 measured kappa_U is thus confirmed to be an exact pure number.
 
+## Cutoff (Lambda) independence — exact
+
+Keeping the ball radius Lambda general (`derive_kappa_closed.py`, `BALL_R`):
+
+    kappa_U(m, Lambda) = Lambda^4 (-17 Lambda^6 - 85 Lambda^4 m^2 - 170 Lambda^2 m^4
+                                   - 90 m^6) / (1152 pi^2 (Lambda^2 + m^2)^5)
+
+    kappa_U(m -> 0, Lambda) = -17/(1152 pi^2)   for ALL Lambda.
+
+So the pure number is not only m-independent but exactly Lambda- (cutoff-)
+independent: sharp ball at any radius, and the R^4 (cutoff-removed) limit, all
+give -17/(1152 pi^2). This underwrites the Task B regulator-independence result.
+
 ## Kill-criterion arithmetic (exact)
 
     S_mono = 640 * kappa_U = 640 * (-17/(1152 pi^2)) = -85/(9 pi^2) = -0.9570
