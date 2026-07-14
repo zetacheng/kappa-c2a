@@ -105,9 +105,10 @@ loop (Euclidean, `S=(-i p.g+m)/(p^2+m^2)`), and the pseudoscalar partner
 Dirac traces (derived): numerators `4[m^2 - p.(p+q)]` (S) and `-4[m^2 + p.(p+q)]`
 (P), so the exact identity
 
-    Pi_S(q^2) - Pi_P(q^2) = 8 m^2 Int 1/[(p^2+m^2)((p+q)^2+m^2)]  (>0 structure),
+    Pi_S(q^2) - Pi_P(q^2) = -8 N_mult m^2 Int 1/[(p^2+m^2)((p+q)^2+m^2)]  < 0
 
-a clean regression anchor. By O(4) Euclidean invariance `Pi_{S,P}` depend only on
+(trace-level numerator identity is +8 m^2; the overall -N_mult loop prefactor flips
+the sign), a clean regression anchor. By O(4) Euclidean invariance `Pi_{S,P}` depend only on
 `q^2 = omega^2 + k^2`, so the induced kernel is **Lorentz/relativistic**:
 `K_t = c_2` (the time and space `q^2`-coefficients are equal) — there is NO
 separate slow interface dispersion `K_t << c_2`.
