@@ -1,0 +1,25 @@
+OMEGA GATE O3 — hidden U(1)_V vector (in-framework omega candidate)
+========================================================================
+
+(a) Z_w = N_c Tr_f[Q_V^2] * Z_V  (multiplicity N_c*N_f*Q_V^2 = 6):
+    Lambda=2.0: Z_w = +0.17750  (> 0 HEALTHY)
+    Lambda=4.0: Z_w = +0.24236  (> 0 HEALTHY)
+    Z_w > 0 both cutoffs (HEALTHY, distinct from CP1 32 N kappa_U=-0.1435): True
+
+(b) g_w ~ c_GW (WZ/GW coupling to B^mu), two cutoffs:
+    Rmax=2.0: c_GW = 0.99746
+    Rmax=4.0: c_GW = 0.99880
+    g_w propto c_GW = 1 != 0, finite/cutoff-independent: True
+
+------------------------------------------------------------------------
+READING O3: Z_w > 0 and g_w != 0  =>  IN-FRAMEWORK OMEGA EXISTS.
+
+  E(R) = A R - |B|/R + C/R^3;  C6_w = +g_w^2/(2 m_w^2) > 0 => C > 0.
+  R_star^2 = (-|B|+sqrt(|B|^2+12 A C))/(2A) > 0  => STABLE MINIMUM EXISTS
+  E''(R_star) > 0 for A,C>0 (verified analytically).
+  Pinned: kappa_U = -0.0014952 => |B| ~ |kappa_U| * (profile geom).
+  A ~ f^2 (lattice), C ~ C6_w = g_w^2/2m_w^2: external inputs (parametric).
+
+  VERDICT O3: STABILIZATION VIABLE (in-framework, C6_w>0, stable minimum
+  exists for any C>0). Quantitative R_star vs validity window (R_star>>a)
+  requires the lattice f and vector screening mass m_w as inputs.

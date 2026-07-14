@@ -1,0 +1,86 @@
+completeness (hermitian orthonormal basis): True
+paper basis (Gamma^A = Gamma_A) equals completeness delta: False
+paper-basis tr[Gamma_A Gamma_A]/4 per channel: {'S': np.float64(1.0), 'P_ig5': np.float64(-1.0)} V: 1.0 A(gg5): -1.0 T: 1.0
+
+Fierz exchange matrix F (rows: source channel sum; cols: coefficient per member of target channel)
+channels: ['S', 'P', 'V', 'A', 'T']
+[[ 0.25  0.25  0.25  0.25  0.25]
+ [ 0.25  0.25 -0.25 -0.25  0.25]
+ [ 1.   -1.   -0.5   0.5   0.  ]
+ [ 1.   -1.    0.5  -0.5   0.  ]
+ [ 1.5   1.5   0.    0.   -0.5 ]]
+======================================================================
+U(3) VECTOR-SINGLET FIERZ COEFFICIENT GATE
+======================================================================
+CONVENTION LOCK (printed before any coefficient):
+ 1. Metric: physics quoted mostly-minus diag(+,-,-,-); Fierz numbers
+    computed in Euclidean Clifford {g_mu,g_nu}=2 delta (mu=1..4),
+    hermitian g_mu. A Fierz coefficient is a signature-independent number.
+ 2. Gamma: Euclidean hermitian chiral rep (fierz_verify.py).
+ 3. gamma5: g5=g1 g2 g3 g4, hermitian, g5^2=1, {g5,g_mu}=0.
+ 4. Basis: S=1, P=g5, V_mu=g_mu, A_mu=i g_mu g5, T=sigma=(i/2)[g_mu,g_nu];
+    Tr[G_B G_C]=4 delta_BC.
+ 5. Flavor: Tr[lambda^A lambda^B]=2 delta^AB, lambda^0=sqrt(2/3) 1_3;
+    completeness Sum_{A=0}^8 la^A_ij la^A_kl = 2 delta_il delta_jk.
+ 6. Spinor exchange (alpha beta)(gamma delta)->(alpha delta)(gamma beta).
+ 7. Flavor exchange (i j)(k l)->(i l)(k j).
+ 8. Grassmann: field interchange psi_beta<->psi_delta costs -1.
+ 9. Bilinears: S=psibar psi, P=psibar(i g5)psi, V=psibar g_mu psi,
+    A=psibar(i g_mu g5)psi, T=psibar sigma psi.  (P carries explicit i.)
+======================================================================
+
+[REGRESSION] Dirac completeness residual  Sum G_A G_A = 4 d_il d_kj : 0.00e+00
+[REGRESSION] Flavor completeness residual Sum la la = 2 d_il d_jk  : 4.44e-16
+
+----------------------------------------------------------------------
+METHOD 1 - Full Dirac Fierz (16-dim basis, no projection shortcut)
+----------------------------------------------------------------------
+  S(x)S :  c_V^(S)        = +0.2500    c_A^(S)        = +0.2500
+  P(x)P :  c_V^(P, i g5)  = +0.2500    c_A^(P, i g5)  = +0.2500
+  bracket (i g5): c_V^Dirac = +0.5000   c_A^Dirac = +0.5000  (reported SEPARATELY)
+
+----------------------------------------------------------------------
+METHOD 2 - Minimal U(1) pair anchor  (psibar psi)^2 + (psibar P psi)^2
+----------------------------------------------------------------------
+  P = gamma5 (no i, REVIEWER convention):
+     c_V(g5)=-0.2500 -> c_V^minimal = +0.0000    c_A^minimal = +0.0000
+     HARD GATE (reviewer regression): c_V^minimal must be 0  -> PASS
+  P = i*gamma5 (Paper 3 NJL, chirally covariant):
+     c_V(ig5)=+0.2500 -> c_V^minimal = +0.5000   c_A^minimal = +0.5000
+  => The whole difference is the (i)^2=-1 of i*g5. Machinery reproduces the
+     reviewer's exact 0 for g5; the physical NJL (i g5) pair gives +1/2.
+
+----------------------------------------------------------------------
+METHOD 3 - Flavor-singlet projection (do not assume flavor factor is 1)
+----------------------------------------------------------------------
+  exchanged flavor tensor Sum_A la^A_ij la^A_kl = 2 d_il d_jk (raw)
+  projection coeffs f_B (B=0..8):  [ 3.  0.  0.  0. -0. -0. -0. -0.  0.]
+  flavor-SINGLET coeff  f_0     = 3.0000
+  flavor-OCTET   max|f_1..8|    = 1.11e-16
+  flavor reconstruction residual = 4.44e-16
+
+----------------------------------------------------------------------
+FULL RECONSTRUCTION ANCHOR (16 Dirac x 9 flavor, Grassmann -1)
+----------------------------------------------------------------------
+  max|T_orig - T_recon| = 8.88e-16   (require < 1e-12)  -> PASS
+  coeff of (psibar gamma_mu  lambda^0 psi)^2         = -1.5000
+  coeff of (psibar i g_mu g5 lambda^0 psi)^2         = -1.5000
+
+----------------------------------------------------------------------
+ACTION-PREFACTOR ASSEMBLY  L_int = (G/2N) Sum_A[S^2 + (i g5)^2]
+----------------------------------------------------------------------
+  Level 1 (Dirac):        c_V^Dirac = +0.5000
+  Level 2 (flavor+Grass): c_V^(0) = (-1)*c_V^Dirac*f_0 = (-1)*(0.500)*(3) = -1.5000
+     cross-check vs full-reconstruction coeff of (g_mu la^0)^2: -1.5000 (match: YES)
+  Level 3 (normalize):    (psibar g_mu lambda^0 psi)=sqrt(2/3) J_mu
+     => (g_mu la^0)^2 = (2/3) J_mu J^mu
+     L_int -> (G/2N)*(-1.500)*(2/3) J^2 = (G/2N)*(-1.000) J^2 = -(G/2N) J^2
+     L_V = (G_omega/2) J_mu J^mu  =>  G_omega = -G/N
+
+######################################################################
+#  BOXED CLASSIFICATION
+#    G_V = G_omega = -G/N  <  0   (for standard attractive NJL G>0)
+#    => REPULSIVE (Paper-3-negative, Walecka-like)
+#    => the flavor-singlet omega vector channel SURVIVES the
+#       microscopic-existence gate.
+######################################################################

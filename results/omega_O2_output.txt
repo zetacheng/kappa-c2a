@@ -1,0 +1,22 @@
+OMEGA GATE O2 — RPA-resummed static density-density V_eff(q) sign scan
+  V_eff(q) = G_V/(1 - G_V Pi_V(q)); Paper 3 +(G_V/2)J^2, G_V>0 subcritical
+  Pi_V = gauge-invariant static density polarization (c0 artifact removed)
+========================================================================
+
+  physical Pi_V(q) >= 0 (transverse, ~c2 q^2):
+   q:     0.001   0.050   0.100   0.150   0.200   0.250   0.300
+   PiV:  0.0000  0.0001  0.0004  0.0009  0.0016  0.0025  0.0036
+   G_crit (1/G_V = max_q Pi_V) = 281.27
+
+  G_V=0.5 G_crit  (G_V=140.63):
+   1-G_V PiV: 0.9995  0.9856  0.9433  0.8729  0.7748  0.6501  0.5000   all>0: True
+   V_eff:     140.711  142.686  149.084  161.120  181.503  216.310  281.267   all>0 (attractive): True
+
+  G_V=0.9 G_crit (near-critical)  (G_V=253.14):
+   1-G_V PiV: 0.9990  0.9741  0.8980  0.7711  0.5947  0.3703  0.1000   all>0: True
+   V_eff:     253.390  259.869  281.904  328.271  425.671  683.675  2531.401   all>0 (attractive): True
+
+  READING O2: V_eff(q) > 0 (ATTRACTIVE) for ALL q in the subcritical
+  regime: True.  Static energy ~ -(V_eff/2)(J^0)^2 < 0 stays
+  attractive (c6 bookkeeping). No resummation rescues it =>
+  FOUR-FERMION ROUTE CONCLUSIVELY DEAD.

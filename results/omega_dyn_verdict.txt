@@ -1,0 +1,109 @@
+======================================================================
+DYNAMICAL IN-FRAMEWORK OMEGA — PASTE-READY VERDICT
+======================================================================
+Input (accepted Fierz gate, NOT reopened): L = psibar(i d-slash - m)psi - (g0/2)J_mu J^mu,
+  g0 = G/N > 0 (REPULSIVE), J_mu=psibar gamma_mu psi, G_omega = -G/N.
+Derivation: derivation/omega_dynamization.md   Script: scripts/omega_dynamization.py
+Raw output: results/omega_dyn_output.txt   CSV: results/omega_dyn_{Zomega,D00,energy}.csv
+Params: m=0.30, N_c=3, N_f=2, N_mult=N_c*Tr_f[Q_V^2]=6, cutoffs Lam=2,4,
+        representative repulsive coupling g0=20.0.
+
+(1) CONVENTION SUMMARY
+    Mostly-minus eta=diag(+,-,-,-); loops Wick-rotated to Euclidean (hermitian
+    gammas, S_E=(-i q.g+m)/(q^2+m^2)); U(1)_V conserved isoscalar current, vertex
+    gamma^mu; static-energy rule Delta E=-∫L (Walecka-anchored). HS kernel
+    +1/(2g0) omega^2 (repulsive branch, same sign as the interaction).
+
+(2) HS IDENTITY REGRESSION
+    exp[i∫-(g0/2)J^2] = N∫Domega exp[i∫(omega.J + (1/2g0)omega^2)].
+    Saddle omega* = -g0 J; value at saddle = -(g0/2)J^2 = target EXACTLY.  PASS.
+    Time component omega^0 has the convergent sign; spatial components rotated by
+    the standard vector-field contour (regression is contour-independent).
+
+(3) MULTIPLICITY & FLAVOR-CHARGE NORMALIZATION
+    N_mult = N_c * Tr_f[Q_V^2] = 3*2 = 6 (unit isoscalar charge); identical to O3's
+    Z_w counting. Z_omega = N_mult * Pi_T^single(0).
+
+(4) WARD / TRANSVERSALITY RESIDUAL
+    Analytic PV polarization Pi^{mu nu}=(q^2 g^{mu nu}-q^mu q^nu)Pi_T => Pi_L = 0
+    EXACTLY (transverse by construction). Numeric loop: sharp-cutoff artifact
+    c0=Pi^{00}(0)=-0.2015 (subtracted); after subtraction Pi^{00}(0,q)=c2 q^2 with
+    fit residual 1.2e-07. WARD GATE PASS.
+
+(5) Z_omega UNDER EACH REGULATOR/INTEGRATOR   (all agree in sign, healthy > 0)
+    Lam=2:  analytic +0.19222 | quadrature +0.19222 | O1-QMC +0.17750
+    Lam=4:  analytic +0.26245 | quadrature +0.26245 | O1-QMC +0.24236
+    matches |(N_mult/12pi^2)ln(Lam^2/m^2)|; grows ~log, sign-stable.
+    ==> Z_omega = +0.26245 (Lam=4).  [Anchor A: QED-like healthy sign confirmed.]
+
+(6) 1/g0, LOCAL SUBTRACTION, ASSEMBLED M_omega^2
+    (1) HS algebraic mass 1/g0 = +0.05000
+    (2) local contact renorm   = 0  (Ward: transverse loop has NO mass term)
+    (3) transverse kinetic q^2 Pi_T (Z_omega = +0.26245)
+    M_omega^2 = (1/g0)/Z_omega = +0.19051  > 0.   HEALTHY (non-tachyonic).
+
+(7) FULL D_T^{-1}(q^2) DEFINITION
+    D_T^{-1}(q^2) = 1/g0 + q^2 Pi_T^full(q^2),  Pi_T^full = N_mult Pi_T^single.
+    (Canonically D_T^{-1}/Z_omega = q^2 + M_omega^2 + O(q^4).)
+
+(8) POLE RESULT
+    D_T^{-1}(-m_w^2)=0 self-consistent: m_w^2 = +0.17373, m_w = 0.4168.
+    threshold 4m^2 = 0.3600; m_w^2 < 4m^2 => BELOW THRESHOLD (narrow), stable.
+    Narrow iff g0 > g0_thr = 1/(4m^2 Z_omega) = 10.58 (parametric; g0=20 here).
+
+(9) POLE RESIDUE
+    Z_pole = 1/(dD_T^{-1}/dq^2)|_{pole} = +3.10859 > 0.  HEALTHY residue.
+
+(10) STATIC D_00(0,q) SIGN OVER TESTED RANGE
+    D_00(0,q) = g0/(1 + g0 Pi_V(q)),  Pi_V(q)=q^2 Pi_T(q^2) >= 0.
+    q:      0.001  0.05  0.10  0.15  0.20  0.25  0.30  0.45  0.60
+    D_00:   20.00 19.74 19.01 17.91 16.58 15.15 13.74 10.06  7.47
+    D_00 > 0 for ALL q; denominator 1+g0 Pi_V > 0 (no pole, monotone screening).
+    LIKE BARYON DENSITIES REPEL. (Mirror image of the failed O2 attractive gate:
+    the repulsive Fierz sign gives 1+g0 Pi_V, never 1-G_V Pi_V.)
+
+(11) c_GW REGRESSION
+    c_GW: Rmax=2 -> 0.99746, Rmax=4 -> 0.99880 (finite, cutoff-independent) => c_GW=1.
+    Reproduced in the present convention (not merely imported).
+
+(12) CANONICALLY NORMALIZED g_omegaB
+    g_omegaB = c_GW / sqrt(Z_omega) = 0.9988/sqrt(0.26245) = +1.94964 != 0.  PASS.
+
+(13) REPRESENTATIVE E_omega[B_R] AND SIGN   (profile B0_R=(4/pi^2)R^3/(r^2+R^2)^3,
+     exact norm 4/pi^2 so ∫d^3x B0_R = 1; the prompt's (1/pi^2) form integrates to 1/4)
+    R=2  (R m_w=0.83): E_full=+2.81e-02   R=4  (1.67): E_full=+6.72e-03
+    R=10 (4.17):       E_full=+7.12e-04   R=20 (8.34): E_full=+1.03e-04
+    E_omega > 0 (REPULSION) for every profile.
+
+(14) LOCAL-LIMIT COMPARISON
+    E_omega -> (g_omegaB^2/2M_omega^2)∫(B0)^2 = (g0 c_GW^2/2)∫(B0)^2 (Walecka form).
+    |E_full - E_loc|/E_loc = 0.746, 0.514, 0.195, 0.065 for R m_w = 0.83..8.34
+    -> 0 as R m_w grows: the full screened kernel reduces to the Walecka contact
+    in the heavy-vector/long-wavelength limit, repulsion preserved. Anchor B
+    (Walecka +g^2/2M^2 ∫n^2) reproduced.
+
+(15) PRE-REGISTERED VERDICT LINE
+    +----------------------------------------------------------------------+
+    |  Z_omega > 0 (+0.2624),  M_omega^2 > 0 (+0.1905),                     |
+    |  g_omegaB != 0 (+1.9496),  D_00(0,q) > 0 (all tested q).              |
+    +----------------------------------------------------------------------+
+    DYNAMICAL IN-FRAMEWORK OMEGA: PASS. Proceed to the soliton-radius and
+    continuum-window gate.
+
+----------------------------------------------------------------------
+ANCHORS
+  A (QED-like polarization sign): Pi_T(0)>0, induced Maxwell healthy (= O1 Z_V>0). PASS.
+  B (Walecka regression): scripts.c6_gate.walecka_regression repulsion=True,
+    asserted at import; reproduced in the heavy-vector limit of E_omega. PASS.
+  C (Fierz coefficient regression): G_omega = -G/N (accepted gate, not recomputed). PASS.
+
+ROBUSTNESS NOTE
+  Z_omega>0, M_omega^2>0, g_omegaB!=0, D_00>0 are ALL coupling-independent
+  (hold for any g0>0). The narrow-pole-below-threshold placement (m_w^2<4m^2) is
+  the only coupling-dependent statement and holds for g0 > 10.58 (representative
+  g0=20 shown). Stabilization only needs D_00>0, which is unconditional.
+
+SCOPE STOP
+  Verdict emitted. No R_star minimization, DM abundance, halo, SPARC, cosmology,
+  or paper .tex edits performed (next gate).
+======================================================================

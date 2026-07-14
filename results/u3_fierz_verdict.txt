@@ -1,0 +1,83 @@
+======================================================================
+U(3) VECTOR-SINGLET FIERZ COEFFICIENT — PASTE-READY VERDICT
+======================================================================
+Gate: pin the coefficient of the pure flavor-singlet VECTOR operator
+(psibar gamma_mu lambda^0 psi)(psibar gamma^mu lambda^0 psi) from Fierzing
+  L_int = (G/2N) Sum_{A=0}^8 [ (psibar lambda^A psi)^2 + (psibar i g5 lambda^A psi)^2 ].
+Fierz table RE-DERIVED from 16-dim Dirac completeness (not imported).
+Derivation: derivation/u3_fierz.md   Script: scripts/u3_fierz_gate.py
+Raw output: results/u3_fierz_output.txt
+
+(1) CONVENTION SUMMARY
+    Metric mostly-minus diag(+,-,-,-) for physics; Fierz numbers in Euclidean
+    hermitian Clifford {g_mu,g_nu}=2 delta, mu=1..4 (signature-independent).
+    g5=g1 g2 g3 g4 (herm, g5^2=1). Basis S=1,P=g5,V=g_mu,A=i g_mu g5,
+    T=sigma=(i/2)[g_mu,g_nu], Tr[G_B G_C]=4 delta. Flavor Tr[la^A la^B]=2 delta,
+    lambda^0=sqrt(2/3) 1_3. Pseudoscalar bilinear carries explicit i: P=psibar(i g5)psi.
+    Dirac completeness residual 0.0e+00; flavor completeness residual 4.4e-16.
+
+(2) EXCHANGE INDEX ORDERING
+    Spinor  (alpha beta)(gamma delta) -> (alpha delta)(gamma beta).
+    Flavor  (i j)(k l) -> (i l)(k j).
+    Grassmann field interchange psi_beta<->psi_delta  =>  factor -1.
+    Fierz trace formula (re-derived): c_D(Gamma) = (1/16) Tr[Gamma G_D Gamma G_D].
+
+(3) MINIMAL U(1) PAIR ANCHOR  (psibar psi)^2 + (psibar P psi)^2
+    P = gamma5 (NO i, reviewer convention):  c_V^minimal = 0.0000   c_A^minimal = 0.0000
+        -> reproduces the reviewer's HARD-GATE zero EXACTLY (machinery validated).
+    P = i*gamma5 (Paper 3 NJL, chirally covariant):
+                                              c_V^minimal = +0.5000  c_A^minimal = +0.5000
+    The entire S-vs-P "cancellation" hinges on the (i)^2=-1 of i*g5. The code returns
+    exactly 0 for g5 and +1/2 for i*g5 — same machinery, one honest sign.
+
+(4) U(3) FULL DIRAC FIERZ (reported separately, i g5 pair)
+    c_V^Dirac = c_V^(S) + c_V^(P,i g5) = +0.2500 + 0.2500 = +0.5000
+    c_A^Dirac = c_A^(S) + c_A^(P,i g5) = +0.2500 + 0.2500 = +0.5000
+    (S(x)S and P(x)P computed separately; V and A NOT combined.)
+
+(5) FLAVOR-SINGLET PROJECTION COEFFICIENT
+    Exchanged flavor Sum_A la^A_ij la^A_kl = 2 d_il d_jk = 3 (la^0)_il (la^0)_kj
+    f_singlet (B=0) = 3.0000
+
+(6) FLAVOR-OCTET PROJECTION COEFFICIENT
+    max|f_{1..8}| = 1.1e-16  (= 0)
+
+(7) FULL RECONSTRUCTION RESIDUAL (16 Dirac x 9 flavor, Grassmann -1)
+    max|T_orig - T_recon| = 8.9e-16   <  1e-12   PASS
+
+(8) COEFFICIENT OF (psibar gamma_mu lambda^0 psi)^2  (bracket, Grassmann+flavor in)
+    c_V^(0) = (-1)*c_V^Dirac*f_singlet = (-1)*(0.5)*(3) = -3/2 = -1.5000
+    (axial partner: coeff of (psibar i g_mu g5 lambda^0 psi)^2 = -3/2, reported separately)
+    Cross-check vs independent full-reconstruction read-off: -1.5000  (MATCH).
+
+(9) ASSEMBLED G_omega
+    (psibar gamma_mu lambda^0 psi) = sqrt(2/3) J_mu  =>  (g_mu la^0)^2 = (2/3) J_mu J^mu
+    L_int -> (G/2N)*(-3/2)*(2/3) J_mu J^mu = -(G/2N) J_mu J^mu = (G_omega/2) J_mu J^mu
+    ==>  G_omega = -G/N.
+
+(10) FINAL CLASSIFICATION
+     +-----------------------------------------------------------------+
+     |  G_V = G_omega = -G/N  <  0   (standard attractive NJL, G > 0)   |
+     |  => REPULSIVE (Paper-3-negative, Walecka-like).                  |
+     |  => flavor-singlet omega vector channel EXISTS / SURVIVES.       |
+     +-----------------------------------------------------------------+
+     (If G were negative, G_omega>0 attractive/fails; G=0 no channel — neither is
+      the standard NJL case.)
+
+(11) ONE-SENTENCE VERDICT
+     The microscopic omega-existence gate PASSES: Fierzing Paper 3's U(3) i*gamma5
+     NJL bracket generates the flavor-singlet vector operator with a NEGATIVE
+     coupling G_omega=-G/N (repulsive), so the A-route is correct and the reviewer's
+     "zero" was a gamma5-without-i convention slip, not a vanishing channel.
+
+----------------------------------------------------------------------
+CONTRADICTION RESOLUTION (A-route vs reviewer), stated plainly:
+  * A-route claim -3/2 [ (g_mu la^0)^2 + (i g_mu g5 la^0)^2 ]  -> CONFIRMED exactly.
+  * Reviewer claim c_V^(S+P)=0                                -> TRUE ONLY for P=gamma5
+    (no i). For Paper 3's operator P=i*gamma5 the (i)^2=-1 flips the sign and the
+    scalar+pseudoscalar ADD (c_V=+1/2), they do not cancel.
+  * Machinery is proven correct three independent ways: (a) Dirac & flavor
+    completeness residual ~0; (b) reviewer's gamma5 anchor returns exactly 0;
+    (c) full 16x9 reconstruction residual 8.9e-16 < 1e-12. No machinery correction
+    was needed; the anchor's "expected 0" conflated gamma5 with i*gamma5.
+======================================================================
