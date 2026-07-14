@@ -1,0 +1,91 @@
+completeness (hermitian orthonormal basis): True
+paper basis (Gamma^A = Gamma_A) equals completeness delta: False
+paper-basis tr[Gamma_A Gamma_A]/4 per channel: {'S': np.float64(1.0), 'P_ig5': np.float64(-1.0)} V: 1.0 A(gg5): -1.0 T: 1.0
+
+Fierz exchange matrix F (rows: source channel sum; cols: coefficient per member of target channel)
+channels: ['S', 'P', 'V', 'A', 'T']
+[[ 0.25  0.25  0.25  0.25  0.25]
+ [ 0.25  0.25 -0.25 -0.25  0.25]
+ [ 1.   -1.   -0.5   0.5   0.  ]
+ [ 1.   -1.    0.5  -0.5   0.  ]
+ [ 1.5   1.5   0.    0.   -0.5 ]]
+========================================================================
+DYNAMIZATION OF THE IN-FRAMEWORK U(3) FLAVOR-SINGLET OMEGA CHANNEL
+========================================================================
+Input (accepted Fierz gate): L = psibar(i d-slash - m)psi - (g0/2)J.J,
+  g0 = G/N > 0 (REPULSIVE), J_mu=psibar gamma_mu psi, G_omega=-G/N.
+  m=0.3, N_c=3, N_f=2, N_mult=N_c*Tr_f[Q_V^2]=6, g0_rep=20.0
+  Anchor B (Walecka repulsion) asserted at import: PASS
+
+------------------------------------------------------------------------
+Step 1 — Hubbard-Stratonovich regression
+------------------------------------------------------------------------
+  saddle omega* = -J*g0   reduced = -J**2*g0/2   target = -J**2*g0/2
+  integrate out omega -> -(g0/2)J^2 EXACTLY : PASS
+
+------------------------------------------------------------------------
+Step 3 — Ward / transversality gate
+------------------------------------------------------------------------
+  numeric Pi^00(q0=0,Q) fit: c0(artifact)=-0.20154  c2=+0.04039  c4=-0.00921  fit-resid=1.22e-07
+  analytic PV Pi^{mu nu}=(q^2 g-qq)Pi_T  => Pi_L = 0.0e+00 (exactly transverse)
+  c0 is the sharp-cutoff artifact (subtracted); symmetry-preserving
+  Pi_L=0 => WARD GATE PASS.
+
+------------------------------------------------------------------------
+Step 4 — kinetic coefficient Z_omega (>=2 methods)
+------------------------------------------------------------------------
+    Lam     analytic   quadrature       O1-QMC  |(Nm/12pi^2)ln|
+    2.0     +0.19222     +0.19222     +0.17750          0.19222
+    4.0     +0.26245     +0.26245     +0.24236          0.26245
+  Z_omega > 0 both cutoffs, all methods agree in sign: True
+  ==> Z_omega = +0.26245 (Lam=4)  [Anchor A: QED-like healthy sign, = O1 Z_V*N_mult]
+
+------------------------------------------------------------------------
+Step 5/6 — mass, pole, static screening kernel (Lam=4)
+------------------------------------------------------------------------
+  (1) HS algebraic mass 1/g0        = +0.05000
+  (2) local contact renorm (Ward)   = 0  (transverse loop, no mass)
+  (3) transverse kinetic q^2 Pi_T   : Z_omega = +0.26245
+  M_omega^2 = (1/g0)/Z_omega        = +0.19051   (>0 : True)
+  D_T^-1(q^2) = 1/g0 + q^2 Pi_T^full(q^2)
+  pole D_T^-1(-m_w^2)=0 (self-consistent): m_w^2=+0.17373, m_w=0.4168
+    threshold 4m^2=0.3600; below threshold (narrow): True
+    (narrow iff g0 > g0_thr = 1/(4m^2 Z_omega) = 10.584; g0_rep=20.0)
+    residue Z_pole = +3.10859  (>0 : True)
+
+  static kernel D_00(0,q) = g0/(1 + g0 Pi_V(q)), Pi_V>=0 (REPULSIVE sign):
+    q:       0.001    0.050    0.100    0.150    0.200    0.250    0.300    0.450    0.600
+    Pi_V:   0.0000   0.0007   0.0026   0.0058   0.0103   0.0160   0.0228   0.0494   0.0839
+    1+g0Pi: 1.0000   1.0131   1.0523   1.1170   1.2065   1.3199   1.4559   1.9874   2.6782
+    D_00:  19.9999  19.7412  19.0066  17.9052  16.5766  15.1531  13.7374  10.0632   7.4678
+    D_00(0,q) > 0 for ALL q (like densities repel): True
+    denominator 1+g0 Pi_V > 0 for all q (no pole, monotone screening): True
+
+------------------------------------------------------------------------
+Step 7 — Goldstone-Wilczek regression + canonical coupling
+------------------------------------------------------------------------
+  c_GW regression: Rmax=2 -> 0.99746, Rmax=4 -> 0.99880  (finite, cutoff-independent => c_GW=1)
+  g_omegaB = c_GW / sqrt(Z_omega) = 0.9988/sqrt(0.2624) = +1.94964
+  g_omegaB != 0 : True
+
+------------------------------------------------------------------------
+Step 8 — static repulsive energy E_omega[B_R] (normalized profile)
+------------------------------------------------------------------------
+  R=  2.0 (R*m_w= 0.83): norm=1.0000  E_full=+2.8087e-02  E_loc=+1.1053e-01  |E_full-E_loc|/E_loc=0.746
+  R=  4.0 (R*m_w= 1.67): norm=1.0000  E_full=+6.7194e-03  E_loc=+1.3816e-02  |E_full-E_loc|/E_loc=0.514
+  R= 10.0 (R*m_w= 4.17): norm=1.0000  E_full=+7.1152e-04  E_loc=+8.8424e-04  |E_full-E_loc|/E_loc=0.195
+  R= 20.0 (R*m_w= 8.34): norm=1.0000  E_full=+1.0330e-04  E_loc=+1.1053e-04  |E_full-E_loc|/E_loc=0.065
+  E_omega > 0 (repulsion) for all tested profiles: True
+  heavy/local-limit match at R=20 (R*m_w=8.3): |E_full-E_loc|/E_loc = 0.065 -> 0 as R*m_w grows (Walecka limit)
+  local limit E_omega -> (g_omegaB^2/2M_omega^2)∫(B0)^2 = (g0 c_GW^2/2)∫(B0)^2 (Walecka form)
+
+########################################################################
+#  PRE-REGISTERED VERDICT — FULL PASS
+#    Z_omega>0 (+0.2624),  M_omega^2>0 (+0.1905),
+#    g_omegaB!=0 (+1.9496),  D_00(0,q)>0 (all q).
+#
+#  DYNAMICAL IN-FRAMEWORK OMEGA: PASS.
+#  Proceed to the soliton-radius and continuum-window gate (NEXT task).
+########################################################################
+
+CSV: results/omega_dyn_Zomega.csv, omega_dyn_D00.csv, omega_dyn_energy.csv
